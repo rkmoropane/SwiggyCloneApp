@@ -1,38 +1,40 @@
+require('dotenv').config();
+
 import express from 'express';
+import mongoose from 'mongoose';
+import { getEnvironmentVariables } from './environments/environment';
+import { Server } from './server';
 
-let app: express.Application = express();
+// let app: express.Application = express();
 
+let server = new Server().app;
+let port = 3000;
 
-app.listen(3000, () => {
-    console.log('Server is running on port 3000');
+server.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
 });
 
+// const connectDB = async (): Promise<void> => {
+//     try {
+//         console.log(getEnvironmentVariables().db_uri);
+//         await mongoose.connect(getEnvironmentVariables().db_uri, {
+//             serverSelectionTimeoutMS: 15000
+//         });
 
-// app.get('/api/user/login', (req, res) => {
-//     // console.log(req);
+//         console.log('Connected to MongoDB successfully');
 
-//     const data = {name: "Kholofelo", email: "rkmoropane@gmail.com"}
-//     res.status(200).send(data);
-// });
+//     } catch (error) {
+//         console.log('MongoDB connection failed:', error);
+//         process.exit(1);
+//     }
+// };
 
-// app.get('/api/user/login', (req, res) => {
-//     // console.log(req);
+// connectDB();
 
-//     const data = {name: "Kholofelo", email: "rkmoropane@gmail.com"}
-//     res.json(data).status(200);
-// });
 
-app.get('/api/user/login', (req, res) => {
-    // Get the Query Params keys and values
-    console.log("Query Params", req.query);
-    // Get the email value from Query Params
-    console.log("Email", req.query.email);
-
-    // send the response
-    res.status(200).send("Success");
+// the Post middleware that runs after all the apis function above, which is access after certain routes
+server.use((req, res, next) => {
+    console.log("Last Middleware");
+    next();
 });
 
-app.get('/api/user/test', (req, res) => {
-    // console.log(req);
-    res.status(200).send("Test API is working");
-});

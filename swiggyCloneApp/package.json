@@ -11,9 +11,12 @@
   },
   "dependencies": {
     "@types/express": "^5.0.6",
+    "@types/mongoose": "^5.11.96",
     "@types/node": "^26.6.5",
     "@types/nodemon": "^1.19.6",
+    "dotenv": "^18.0.9",
     "express": "^5.3.0",
+    "mongoose": "^9.13.1",
     "node": "^26.12.0",
     "nodemon": "^3.1.14",
     "ts-node": "^10.9.2"
