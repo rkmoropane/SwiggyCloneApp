@@ -1,4 +1,4 @@
-import express, { Application } from 'express';
+import express, { Application, Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
 
 import { getEnvironmentVariables } from './environments/environment';
@@ -11,6 +11,12 @@ export class Server {
     constructor() {
         this.setConfigs();
         this.setRoutes();
+        // This error handler needs to be put after all the routes, happens only if there's error from setRoutes
+        this.error404Handler();
+
+        // Function that handles all the errors from UserControllers
+        // Handles application errors
+        this.handlerErrors();
     }
 
     setConfigs() {
@@ -34,5 +40,22 @@ export class Server {
 
     setRoutes() {
         this.app.use('/api/user', UserRouters);
-    }
+    };
+    error404Handler() {
+        this.app.use((req, res) => {
+            res.status(404).json({
+                message: 'Not Found',
+                status_code: 404
+            });
+        })
+    };
+    handlerErrors() {
+        this.app.use((error: Error, req: any, res: Response, next: NextFunction) => {
+            const errorStatus = req.errorStatus || 500;
+            res.status(errorStatus).json({
+                message: error.message || 'Something went wrong. Please try again!',
+                status_code: errorStatus
+            });
+        })
+    };
 }

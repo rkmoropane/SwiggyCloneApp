@@ -17,8 +17,7 @@ class UserRouter {
         this.router.get('/login', UserController.login);
 
         // This is how you can have nested middleware
-        this.router.get('/test', UserController.test1, UserController.test2);
-    
+        this.router.get('/test', UserController.login, UserController.test1, UserController.test2);
     }
     postRouters() {
          
@@ -32,6 +31,7 @@ class UserRouter {
     deleteRouters() {
         
     }
+
 }
 
 export default new UserRouter().router;
