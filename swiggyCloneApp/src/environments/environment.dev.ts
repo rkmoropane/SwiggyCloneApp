@@ -4,6 +4,7 @@ const {
     MONGODB_USER,
     MONGODB_PASSWORD,  
     MONGODB_DATABASE, 
+    MONGODB_CLUSTER
 } = process.env;
 
 if (!MONGODB_PASSWORD) {
@@ -14,10 +15,14 @@ if (!MONGODB_USER) {
     throw new Error("MONGODB_USER is missing from .env");
 }
 
+if (!MONGODB_CLUSTER) {
+    throw new Error("MONGODB_CLUSTER is missing from .env");
+}
+
 if (!MONGODB_DATABASE) {
     throw new Error("MONGODB_DATABASE is missing from .env");
 }
 
 export const DevEnvironment: Environment = {
-    db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_DATABASE}.poflhcj.mongodb.net/`
+    db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.poflhcj.mongodb.net/${MONGODB_DATABASE}`
 };
