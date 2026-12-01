@@ -307,6 +307,22 @@ Server is running on port 3000
  > patch `app.patch()` 
  > delete `app.delete()` 
 
+### 12. Connect Mongo
+- Use the package called `mongoose`: 
+ > `https://www.npmjs.com/package/mongoose`
+
+- Connect to your mongodb atlas, you can get your connection string after you have created your project and database here: [Cloud MongoDB](https://cloud.mongodb.com/v2/6ad32cfcc0e0159f18b99ccc#/overview)
+
+- Make sure that your database is active
+- Include credentials, use `.env` file.
+- 
+
+### 13. Accessing Request variables final:
+- for get use query parameters, this data get passed in the URL as params.
+- for post use body, the one that is generally used in most cases, is the form-data or raw. But in our case let's use the form-data.
+- for the body data to be accessible use the middleware package called [body-parser npm](https://www.npmjs.com/package/@types/body-parser)
+ > `npm i @types/body-parser`
+- 
 --- 
 
 
