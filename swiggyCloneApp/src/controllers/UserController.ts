@@ -11,9 +11,15 @@ export class UserController {
         //         message: 'Email and password does not match',
         //         status_code: 422
         //     });
-        (req as any).errorStatus = 422
-        const error = new Error("User email or password does not match");
-        next(error);
+        // (req as any).errorStatus = 422
+        // const error = new Error("User email or password does not match");
+        // next(error);
+        // query is used for get only found in params
+        // res.send(req.query);
+
+        // post method generally uses the form-data, to send data in an appropriate way
+        res.send(req.body);
+
     }
 
     static test1(req: Request, res: Response, next: NextFunction) {

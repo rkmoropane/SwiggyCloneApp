@@ -1,5 +1,6 @@
 import express, { Application, Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
+import bodyParser from 'body-parser';
 
 import { getEnvironmentVariables } from './environments/environment';
 import UserRouters from './routers/UserRouters';
@@ -21,6 +22,7 @@ export class Server {
 
     setConfigs() {
         this.connectMongoDB();
+        this.configureBodyParser();
     }
 
     async connectMongoDB() {
@@ -36,6 +38,13 @@ export class Server {
             console.log('MongoDB connection failed:', error);
             process.exit(1);
         }
+    };
+
+    configureBodyParser() {
+        this.app.use(bodyParser.urlencoded({
+            extended: true
+        }));
+        // this.app.use(bodyParser.json());
     };
 
     setRoutes() {
