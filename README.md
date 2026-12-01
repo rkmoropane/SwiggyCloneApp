@@ -322,7 +322,11 @@ Server is running on port 3000
 - for post use body, the one that is generally used in most cases, is the form-data or raw. But in our case let's use the form-data.
 - for the body data to be accessible use the middleware package called [body-parser npm](https://www.npmjs.com/package/@types/body-parser)
  > `npm i @types/body-parser`
-- 
+
+### 14. Implementing requests validation final:
+- We've used the express-validator to validate body data from your API request. More on the [documentation](https://express-validator.github.io/docs/guides/getting-started/)
+- For HTTP response error statuses. Find more info on the following [w3schools response status](https://www.w3schools.com/tags/ref_httpmessages.asp) or [Http response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+ 
 --- 
 
 

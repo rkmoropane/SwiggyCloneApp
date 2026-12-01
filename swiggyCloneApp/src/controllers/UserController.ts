@@ -1,9 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
+import User from '../models/User';
+import { validationResult } from 'express-validator';
+
 
 export class UserController {
 
 
-    static login(req: Request, res: Response, next: NextFunction) {
+    static signup(req: Request, res: Response, next: NextFunction) {
         // const data = [{name: "kholofelo", email: "rkmoropane@gmail.com"}];
         // // send the response
         // res.status(200).send(data); 
@@ -18,8 +21,44 @@ export class UserController {
         // res.send(req.query);
 
         // post method generally uses the form-data, to send data in an appropriate way
-        res.send(req.body);
+        // res.send(req.body);
 
+        // 
+        const result = validationResult(req);
+
+        // add the data to the schema
+        const name = req.body.name;
+        const email = req.body.email;
+        const password = req.body.password;
+        if (!result.isEmpty()) {
+            return res.status(400).json({ errors: result.array().map(x => x.msg) });
+        };
+        // if (!email) {
+        //     const error = new Error('Email is required!');
+        //     next(error);
+        // } else if (!password) {
+        //     const error = new Error('Password is required!');
+        //     next(error);
+        // } else if (!name) {
+        //     const error = new Error('Name is required!');
+        //     next(error);
+        // }
+
+        const user = new User({
+            email,
+            password,
+            name
+        });
+        
+        user.save().then((user) => {
+            res.send(user);
+        }).catch(e => {
+            // const err = new Error(e);
+            // next(err);
+
+            // less code we write, the better
+            next(e);
+        });
     }
 
     static test1(req: Request, res: Response, next: NextFunction) {
