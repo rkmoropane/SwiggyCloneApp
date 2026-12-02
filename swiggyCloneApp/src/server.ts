@@ -1,6 +1,7 @@
 import express, { Application, Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
+import cors from 'cors';
 
 import { getEnvironmentVariables } from './environments/environment';
 import UserRouters from './routers/UserRouters';
@@ -23,6 +24,7 @@ export class Server {
     setConfigs() {
         this.connectMongoDB();
         this.configureBodyParser();
+        this.allowCors();
     }
 
     async connectMongoDB() {
@@ -41,11 +43,15 @@ export class Server {
     };
 
     configureBodyParser() {
+        // we are not passing the file as a data, that's why we do not need to use form-data, instead we use urlencoded body data
         this.app.use(bodyParser.urlencoded({
             extended: true
         }));
-        // this.app.use(bodyParser.json());
+        this.app.use(bodyParser.json());
     };
+    allowCors() {
+        this.app.use(cors());
+    }
 
     setRoutes() {
         this.app.use('/api/user', UserRouters);
