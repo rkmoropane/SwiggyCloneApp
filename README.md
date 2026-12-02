@@ -326,7 +326,19 @@ Server is running on port 3000
 ### 14. Implementing requests validation final:
 - We've used the express-validator to validate body data from your API request. More on the [documentation](https://express-validator.github.io/docs/guides/getting-started/)
 - For HTTP response error statuses. Find more info on the following [w3schools response status](https://www.w3schools.com/tags/ref_httpmessages.asp) or [Http response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
- 
+
+
+## 15. User Auth. The following topics are what's covered:
+1. Creating a User with POSTMAN
+2. Understanding CORS & Implementing in NodeJS App
+3. Refactor Code
+4. Preparing for Email Verification
+5. Verify Email: Send SendGrid & check unique mail
+6. Encrypt Password
+7. Understand & Implement JWT for Authentication
+8. Setup Auth Middleware
+9. Reset Password Functionality
+10. Fetch & Update User Profile
 --- 
 
 
