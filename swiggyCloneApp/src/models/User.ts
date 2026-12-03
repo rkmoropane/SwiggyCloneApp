@@ -6,6 +6,19 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    email_verified: {
+        type: Boolean,
+        required: true,
+        default: false
+    },
+    verification_token: {
+        type: Number,
+        required: true,
+    },
+    verification_token_time: {
+        type: Date,
+        required: true,
+    },
     phone: {
         type: String,
         required: true,

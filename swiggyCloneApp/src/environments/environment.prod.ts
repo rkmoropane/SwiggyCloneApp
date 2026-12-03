@@ -5,6 +5,9 @@ const {
     MONGODB_PASSWORD,  
     MONGODB_DATABASE, 
     MONGODB_CLUSTER, 
+    SENDGRID_API_KEY,
+    GMAIL_USER,
+    GMAIL_PASS,
 } = process.env;
 
 if (!MONGODB_PASSWORD) {
@@ -23,6 +26,25 @@ if (!MONGODB_CLUSTER) {
     throw new Error("MONGODB_CLUSTER is missing from .env");
 }
 
+if (!SENDGRID_API_KEY) {
+    throw new Error("MONGODB_CLUSTER is missing from .env");
+}
+
+if (!GMAIL_USER) {
+    throw new Error("MONGODB_CLUSTER is missing from .env");
+}
+if (!GMAIL_PASS) {
+    throw new Error("MONGODB_CLUSTER is missing from .env");
+}
+
 export const ProdEnvironment: Environment = {
-    db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.poflhcj.mongodb.net/${MONGODB_DATABASE}`
+    db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.poflhcj.mongodb.net/${MONGODB_DATABASE}`,
+    sendgrid: {
+        api_key: `${SENDGRID_API_KEY}`,
+        email_from: 'rkmoropane@gmail.com'
+    },
+    gmail_auth: {
+        user: `${GMAIL_USER}`,
+        pass: `${GMAIL_PASS}`
+    }
 };

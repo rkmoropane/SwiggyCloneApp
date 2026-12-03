@@ -333,7 +333,15 @@ Server is running on port 3000
 2. Understanding CORS & Implementing in NodeJS App
 3. Refactor Code
 4. Preparing for Email Verification
+- Check the validity of the email, whether it is valid or not.
+- Check that the email belongs to you only.
 5. Verify Email: Send SendGrid & check unique mail
+- Use [SendGrid](https://app.sendgrid.com/onboarding), Twilio for sending emails.
+- Also use the [nodemailer npm](https://www.npmjs.com/package/nodemailer)
+- Using this SMTP Server for sending email we will use the nodemailer [sendgrid transport npm]
+- Install three packages:
+ > npm i nodemailer @types/nodemailer npm i @types/nodemailer-sendgrid nodemailer-sendgrid
+ > 
 6. Encrypt Password
 7. Understand & Implement JWT for Authentication
 8. Setup Auth Middleware
