@@ -277,7 +277,95 @@ Server is running on port 3000
 ### 10. Promise, async await, and try catch
 - Promise: 
  > Represents a result that may be available now, later, or never if the operation fails.
+- async wait:
+ >
+
+- try & catch:
+ > 
+
+
+### 11. Understanding Routing Basics:
+- There are different ways to route your app,
+ > get `app.get()` :
+ ```
+ // when you have only one user
+ app.get('/api/login', (req, res) => {
+    console.log(req);
+    res.status(200).send('Success');
+  });
+
+// when you have different users: customers, admin, super-admin, and etc
+ app.get('/api/getData/', (req, res) => {
+    console.log(req);
+    res.status(200).send('Success');
+  });
+
+
+ ```
+ > post `app.post()` 
+ > put `app.put()` 
+ > patch `app.patch()` 
+ > delete `app.delete()` 
+
+### 12. Connect Mongo
+- Use the package called `mongoose`: 
+ > `https://www.npmjs.com/package/mongoose`
+
+- Connect to your mongodb atlas, you can get your connection string after you have created your project and database here: [Cloud MongoDB](https://cloud.mongodb.com/v2/6ad32cfcc0e0159f18b99ccc#/overview)
+
+- Make sure that your database is active
+- Include credentials, use `.env` file.
+- 
+
+### 13. Accessing Request variables final:
+- for get use query parameters, this data get passed in the URL as params.
+- for post use body, the one that is generally used in most cases, is the form-data or raw. But in our case let's use the form-data.
+- for the body data to be accessible use the middleware package called [body-parser npm](https://www.npmjs.com/package/@types/body-parser)
+ > `npm i @types/body-parser`
+
+### 14. Implementing requests validation final:
+- We've used the express-validator to validate body data from your API request. More on the [documentation](https://express-validator.github.io/docs/guides/getting-started/)
+- For HTTP response error statuses. Find more info on the following [w3schools response status](https://www.w3schools.com/tags/ref_httpmessages.asp) or [Http response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
+
+
+## 15. User Auth. The following topics are what's covered:
+1. Creating a User with POSTMAN
+2. Understanding CORS & Implementing in NodeJS App
+3. Refactor Code
+4. Preparing for Email Verification
+- Check the validity of the email, whether it is valid or not.
+- Check that the email belongs to you only.
+5. Verify Email: Send SendGrid & check unique mail
+- Use [SendGrid](https://app.sendgrid.com/onboarding), Twilio for sending emails.
+- Also use the [nodemailer npm](https://www.npmjs.com/package/nodemailer)
+- Using this SMTP Server for sending email we will use the nodemailer [sendgrid transport npm]
+- Install three packages:
+ > npm i nodemailer @types/nodemailer npm i @types/nodemailer-sendgrid nodemailer-sendgrid
+ > 
+6. Encrypt Password:
+- We need to store the hash passsword in the database so that no one can log in using this stored password.
+- The password needs to be encrypt, we going to use the package called 'bcrypt' so that we can hash the password. Install it: 
+ > `npm install bcrypt`
+ > `npm install --save @types/bcrypt`
+
+
+7. Understand & Implement JWT for Authentication:
+ - It is responsible for creating authentication token, whenever you are logged in, and your credentials are valid, you need to have authentication token(long encoded string) that will be valid for you to access other pages after your credentials have been credited valid.
+ - Encoded string consists of header, payload, and verify signature.
+ - first part of string - Header: algorithm and token type
+ - second part of string - Payload: data, data that you want to pass
+ - last part- verify signature: it converts the three data into an encoded string, first and second part, and lastly the third part which is the secret key(code).
+ - More information about jwt [here](https://www.jwt.io/introduction#what-is-json-web-token)
+ - How to install:
+  > `npm install --save @types/jsonwebtoken`
+  > `npm install jsonwebtoken`
+8. Setup Auth Middleware:
+- Protect our routes with user authentication, we need to verify if the user is authenticated or not. Only sign up and login does not need authentication.
+9. Reset Password Functionality
+10. Fetch & Update User Profile
 --- 
+
+
 
 
 ---
