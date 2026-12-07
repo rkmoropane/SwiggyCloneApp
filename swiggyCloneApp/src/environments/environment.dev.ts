@@ -1,4 +1,8 @@
+import dotenv from 'dotenv';
+
 import { Environment } from "./environment";
+
+dotenv.config();
 
 const { 
     MONGODB_USER,
@@ -6,6 +10,7 @@ const {
     MONGODB_DATABASE, 
     MONGODB_CLUSTER, 
     SENDGRID_API_KEY,
+    SECRET_KEY_DEV,
     GMAIL_USER,
     GMAIL_PASS,
 } = process.env;
@@ -27,18 +32,23 @@ if (!MONGODB_CLUSTER) {
 }
 
 if (!SENDGRID_API_KEY) {
-    throw new Error("MONGODB_CLUSTER is missing from .env");
+    throw new Error("SENDGRID_API_KEY is missing from .env");
 }
 
 if (!GMAIL_USER) {
-    throw new Error("MONGODB_CLUSTER is missing from .env");
+    throw new Error("GMAIL_USER is missing from .env");
 }
 if (!GMAIL_PASS) {
-    throw new Error("MONGODB_CLUSTER is missing from .env");
+    throw new Error("GMAIL_PASS is missing from .env");
+}
+
+if (!SECRET_KEY_DEV) {
+    throw new Error("SECRET_KEY_DEV is missing from .env");
 }
 
 export const DevEnvironment: Environment = {
-    db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.poflhcj.mongodb.net/${MONGODB_DATABASE}`,
+    // db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.poflhcj.mongodb.net/${MONGODB_DATABASE}`,
+        db_uri: `mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@${MONGODB_CLUSTER}.ecpwzla.mongodb.net/${MONGODB_DATABASE}`,
     sendgrid: {
         api_key: `${SENDGRID_API_KEY}`,
         email_from: 'rkmoropane@gmail.com'
@@ -46,5 +56,6 @@ export const DevEnvironment: Environment = {
     gmail_auth: {
         user: `${GMAIL_USER}`,
         pass: `${GMAIL_PASS}`
-    }
+    },
+    jwt_secret_key: `${SECRET_KEY_DEV}`
 };

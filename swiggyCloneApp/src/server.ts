@@ -29,12 +29,12 @@ export class Server {
 
     async connectMongoDB() {
         try {
-            // console.log(getEnvironmentVariables().db_uri);
+            console.log(getEnvironmentVariables().db_uri);
             await mongoose.connect(getEnvironmentVariables().db_uri, {
                 serverSelectionTimeoutMS: 15000
             });
 
-            console.log('Connected to MongoDB successfully');
+            console.log('Connected to MongoDB successfully!');
 
         } catch (error) {
             console.log('MongoDB connection failed:', error);

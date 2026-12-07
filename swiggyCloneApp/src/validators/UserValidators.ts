@@ -1,4 +1,4 @@
-import { body } from 'express-validator';
+import { body, query } from 'express-validator';
 import User from '../models/User';
 
 // CORS are needed in any frontend locally 
@@ -31,6 +31,32 @@ export class UserValidators {
         return [
             body('verification_token', 'Email verification token is required!').isNumeric(),
             body('email', 'Email is required!').isEmail(),
+        ];
+    }
+    static verifyUserForResendEmail() {
+        return [
+            query('email', 'Email is required!').isEmail(),
+        ];
+    }
+    static login() {
+        return [
+            query('email', 'Email is required!').isEmail()
+            .custom((email, {req}) => {
+                return User.findOne({
+                    email: email,
+                    // type: 'user'
+                }).then(user => {
+                    if (user) {
+                        req.user = user;
+                        return true;
+                    } else {
+                        throw('No User Registered with such Email!');
+                    }
+                }).catch(e => {
+                    throw new Error(e)
+                });
+            }),
+            query('password', 'Password is required!').isAlphanumeric()
         ];
     }
         

@@ -342,9 +342,25 @@ Server is running on port 3000
 - Install three packages:
  > npm i nodemailer @types/nodemailer npm i @types/nodemailer-sendgrid nodemailer-sendgrid
  > 
-6. Encrypt Password
-7. Understand & Implement JWT for Authentication
-8. Setup Auth Middleware
+6. Encrypt Password:
+- We need to store the hash passsword in the database so that no one can log in using this stored password.
+- The password needs to be encrypt, we going to use the package called 'bcrypt' so that we can hash the password. Install it: 
+ > `npm install bcrypt`
+ > `npm install --save @types/bcrypt`
+
+
+7. Understand & Implement JWT for Authentication:
+ - It is responsible for creating authentication token, whenever you are logged in, and your credentials are valid, you need to have authentication token(long encoded string) that will be valid for you to access other pages after your credentials have been credited valid.
+ - Encoded string consists of header, payload, and verify signature.
+ - first part of string - Header: algorithm and token type
+ - second part of string - Payload: data, data that you want to pass
+ - last part- verify signature: it converts the three data into an encoded string, first and second part, and lastly the third part which is the secret key(code).
+ - More information about jwt [here](https://www.jwt.io/introduction#what-is-json-web-token)
+ - How to install:
+  > `npm install --save @types/jsonwebtoken`
+  > `npm install jsonwebtoken`
+8. Setup Auth Middleware:
+- Protect our routes with user authentication, we need to verify if the user is authenticated or not. Only sign up and login does not need authentication.
 9. Reset Password Functionality
 10. Fetch & Update User Profile
 --- 

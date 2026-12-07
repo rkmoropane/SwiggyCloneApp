@@ -18,12 +18,9 @@ class UserRouter {
     }
 
     getRouters() {
-        // use params to send data from a get api
-        // this.router.get('/signup', UserController.signup);
-
-
         // // This is how you can have nested middleware
-        // this.router.get('/test', UserController.signup, UserController.test1, UserController.test2);
+        this.router.get('/login', UserValidators.login(), GlobalMiddleWare.checkError, UserController.login);
+        this.router.get('/send/verification/email', UserValidators.verifyUserForResendEmail(), GlobalMiddleWare.checkError, UserController.resendVerificationEmail);
     }
     postRouters() {
         // notice that the body didn't get sent to the response because we need to install one package that works with this.
