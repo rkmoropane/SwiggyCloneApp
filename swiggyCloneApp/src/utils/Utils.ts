@@ -1,7 +1,4 @@
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
-
-import { getEnvironmentVariables } from '../environments/environment';
 
 
 export class Utils {
@@ -17,7 +14,9 @@ export class Utils {
             otp += Math.floor(Math.random() * 10);
         }
 
-        return parseInt(otp);
+        // return parseInt(otp);
+        // we have to return a string number
+        return String(otp);
     }
     static encryptPassword(password: any) {
             let saltRounds = 10
@@ -41,6 +40,7 @@ export class Utils {
                         // if there's any error simply reject it, it will go to the catch block
                         reject(err);
                     } else if (!same) {
+                        console.log("same:", same)
                         reject(new Error('The User & Password doesn\'t match'))
                     } else {
                         console.log('Password correct!');
@@ -50,12 +50,5 @@ export class Utils {
             })
             
         }
-    static jwtSign(payload: any, expires_in: any = '180d') {
-        return jwt.sign(
-                    payload,
-                    getEnvironmentVariables().jwt_secret_key,
-                    { expiresIn: expires_in }
-                )
-        };
-        
+    
 }

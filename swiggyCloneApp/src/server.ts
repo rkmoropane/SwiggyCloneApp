@@ -29,7 +29,7 @@ export class Server {
 
     async connectMongoDB() {
         try {
-            console.log(getEnvironmentVariables().db_uri);
+            // console.log(getEnvironmentVariables().db_uri);
             await mongoose.connect(getEnvironmentVariables().db_uri, {
                 serverSelectionTimeoutMS: 15000
             });

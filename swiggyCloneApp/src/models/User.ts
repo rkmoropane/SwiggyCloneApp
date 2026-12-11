@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema({
         default: false
     },
     verification_token: {
-        type: Number,
+        type: String,
         required: true,
     },
     verification_token_time: {
@@ -26,6 +26,14 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true,
+    },
+    reset_password_token: {
+        type: String,
+        required: false,
+    },
+    reset_password_token_time: {
+        type: Date,
+        required: false,
     },
     name: {
         type: String,
@@ -42,12 +50,12 @@ const userSchema = new mongoose.Schema({
     created_at: {
         type: Date,
         required: true,
-        default: new Date()
+        default: Date.now
     },
     updated_at: {
         type: Date,
         required: true,
-        default: new Date()
+        default: Date.now
     }
 
 });
